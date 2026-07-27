@@ -7,46 +7,36 @@ link
 
 {% block content %}
 <br>
-<div class="mb-3">
-  <label for="formGroupExampleInput" class="form-label">Example label</label>
-  <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Example input placeholder">
-</div>
-<div class="mb-3">
-  <label for="formGroupExampleInput2" class="form-label">Another label</label>
-  <input type="text" class="form-control" id="formGroupExampleInput2" placeholder="Another input placeholder">
-</div>
+<form method="POST">
+    {% csrf_token %}
 
+    <input type="text" name="Name" placeholder="Name">
+    <input type="number" name="Roll_NO" placeholder="Roll No">
+    <input type="number" name="UIN" placeholder="UIN">
 
-<br>
+    <button type="submit">Submit</button>
+</form>
 <br>
 <table class="table">
   <thead>
     <tr>
+      
       <th scope="col">#</th>
-      <th scope="col">Name</th>
-      <th scope="col">Roll No.</th>
-      <th scope="col">UIN</th>
+      <th scope="col">Name </th>
+      <th scope="col">Roll_NO</th>
+      <th scope="col"> UIN </th>
+      
     </tr>
   </thead>
   <tbody>
+    {% for Todo in todos %}
     <tr>
-      <th scope="row">1</th>
-      <td>Mark</td>
-      <td>Otto</td>
-      <td>@mdo</td>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ Todo.Name }}</td>
+      <td>{{ Todo.Roll_NO }}</td>
+      <td>{{ Todo.UIN }}</td>
     </tr>
-    <tr>
-      <th scope="row">2</th>
-      <td>Jacob</td>
-      <td>Thornton</td>
-      <td>@fat</td>
-    </tr>
-    <tr>
-      <th scope="row">3</th>
-      <td>John</td>
-      <td>Doe</td>
-      <td>@social</td>
-    </tr>
+    {% endfor %}
   </tbody>
 </table>
 {% endblock %}

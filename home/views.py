@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-
+from .models import Todo
 
 # Create your views here.
 def home(request):
@@ -15,9 +15,13 @@ def homepage(request):
 
 def link(request):
 
-    
+    todos = Todo.objects.all()
 
-    return render(request,"link.html", {})
+    return render(request,"link.html", {
+
+        "page" : link,
+        "todos" : todos,
+    })
 
 def shaqib(request):
 
