@@ -1,0 +1,22 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+edit page
+{% endblock %}
+
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="text" name="Name" placeholder="{{todos.Todo}}">
+    <input type="number" name="Roll_NO" placeholder="{{todos.Todo}}">
+    <input type="number" name="UIN" placeholder="{{todos.Todo}}">
+
+    <button type="submit">Update</button>
+
+  
+    
+</form>
+
+{% endblock %}
