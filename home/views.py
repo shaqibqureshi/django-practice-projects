@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.http import HttpResponse
-from .models import Todo, Todo
+from .models import Todo
 from .forms import TodoForm
 
 # Create your views here.

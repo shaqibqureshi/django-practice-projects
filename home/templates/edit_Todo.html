@@ -9,9 +9,9 @@ edit page
 <form method="POST">
     {% csrf_token %}
 
-    <input type="text" name="Name" placeholder="{{todos.Todo}}">
-    <input type="number" name="Roll_NO" placeholder="{{todos.Todo}}">
-    <input type="number" name="UIN" placeholder="{{todos.Todo}}">
+    <input type="text" name="Name" placeholder="{{ form.Name }}">
+    <input type="number" name="Roll_NO" placeholder="{{ form.Roll_NO }}">
+    <input type="number" name="UIN" placeholder="{{ form.UIN}}">
 
     <button type="submit">Update</button>
 
