@@ -30,11 +30,15 @@ link
       <th scope="col"> UIN </th>
       <th scope="col"> EDIT </th>
       <th scope="col"> DELETE </th>
+      <th scope="col"> FEES </th>
+      
+
       
     </tr>
   </thead>
 <tbody>
     {% for Todo in todos %}
+    {% if Todo.FEES %}
     <tr>
         <th scope="row">{{ forloop.counter }}</th>
         <td>{{ Todo.id }} | {{ Todo.Name }}</td>
@@ -42,7 +46,21 @@ link
         <td>{{ Todo.UIN }}</td>
         <td><a href="{% url 'edit_Todo' Todo.id %}">EDIT</a></td>
         <td><a href="{% url 'delete_Todo' Todo.id %}">DELETE</a></td>
+        <td>PAID</td>
     </tr>
+
+    {% else %}
+
+     <tr>
+        <th scope="row">{{ forloop.counter }}</th>
+        <td>{{ Todo.id }} | {{ Todo.Name }}</td>
+        <td>{{ Todo.Roll_NO }}</td>
+        <td>{{ Todo.UIN }}</td>
+        <td><a href="{% url 'edit_Todo' Todo.id %}">EDIT</a></td>
+        <td><a href="{% url 'delete_Todo' Todo.id %}">DELETE</a></td>
+        <td> NOT PAID</td>
+    </tr>
+    {% endif %}
     {% endfor %}
 </tbody>
 {% endblock %}

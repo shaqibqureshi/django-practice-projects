@@ -14,6 +14,7 @@ def homepage(request):
     return render(request,"homePage.html", {})
 
 def link(request):
+    todos = Todo.objects.all()
 
     if request.method == "POST":
         form = TodoForm(request.POST)
@@ -24,9 +25,6 @@ def link(request):
 
     else:
         form = TodoForm()
-
-
-    todos = Todo.objects.all()
 
     return render(request,"link.html", {
 
@@ -62,6 +60,25 @@ def edit_Todo(request, Todo_id):
     })
 
 
+def Paid(request,Todo_id):
+
+    Fees_Paid =Todo.objects.get(id=Todo_id)
+
+    Fees_Paid.FEES = True 
+    Fees_Paid.save()
+
+    return redirect("link")
+
+
+def Not_Paid(request,Todo_id):
+
+    Fees_NotPaid = Todo.objects.get(id=Todo_id)
+
+    Fees_NotPaid.FEES = False 
+
+    Fees_NotPaid.save()
+
+    return redirect("link")
 
 
 
