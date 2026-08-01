@@ -81,10 +81,6 @@ def Not_Paid(request,Todo_id):
     return redirect("link")
 
 
-
-
-
-
 def shaqib(request):
 
     return render(request,"shaqib.html", {})

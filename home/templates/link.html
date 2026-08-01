@@ -46,7 +46,7 @@ link
         <td>{{ Todo.UIN }}</td>
         <td><a href="{% url 'edit_Todo' Todo.id %}">EDIT</a></td>
         <td><a href="{% url 'delete_Todo' Todo.id %}">DELETE</a></td>
-        <td>PAID</td>
+        <td><a href="{% url 'Not_Paid' Todo.id %}"> MARK AS NOT PAID</a></td>
     </tr>
 
     {% else %}
@@ -58,7 +58,7 @@ link
         <td>{{ Todo.UIN }}</td>
         <td><a href="{% url 'edit_Todo' Todo.id %}">EDIT</a></td>
         <td><a href="{% url 'delete_Todo' Todo.id %}">DELETE</a></td>
-        <td> NOT PAID</td>
+        <td><a href="{% url 'Paid' Todo.id %}"> MARK AS PAID</a></td>
     </tr>
     {% endif %}
     {% endfor %}
