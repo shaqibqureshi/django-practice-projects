@@ -1,2 +1,53 @@
-django project 
-readme update
+# Django Practice Projects
+
+A collection of my Django practice projects, built while learning Django backend development.
+
+The purpose of this repository is to understand Django fundamentals by building features instead of only following tutorials.
+
+## What I'm Learning
+
+- Django project and app structure
+- URLs and URL routing
+- Views
+- Templates
+- Template inheritance
+- Models
+- Migrations
+- Django Admin
+- Django ORM
+- Forms and ModelForms
+- CRUD operations
+- Form validation
+- GET and POST requests
+- Context and template rendering
+- Authentication
+- User relationships
+- Pagination
+- Django messages
+- Basic security
+
+
+# Phase 2 — Django REST Framework
+
+Moving from server-rendered Django applications to REST APIs.
+
+- [ ] What is an API?
+- [ ] HTTP methods
+- [ ] Status codes
+- [ ] JSON
+- [ ] Serializers
+- [ ] ModelSerializer
+- [ ] API Views
+- [ ] Generic Views
+- [ ] ViewSets
+- [ ] Routers
+- [ ] CRUD APIs
+- [ ] Authentication
+- [ ] Permissions
+- [ ] JWT Authentication
+- [ ] Filtering
+- [ ] Searching
+- [ ] Ordering
+- [ ] Pagination
+- [ ] API documentation
+- [ ] Postman / API testing

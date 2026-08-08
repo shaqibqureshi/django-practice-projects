@@ -62,6 +62,30 @@ link
     </tr>
     {% endif %}
     {% endfor %}
+
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+
+    {% if todos.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ todos.previous_page_number }}">Previous</a>
+      </li>
+    {% endif %}
+
+    {% for num in todos.paginator.page_range %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+      </li>
+    {% endfor %}
+
+    {% if todos.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ todos.next_page_number }}">Next</a>
+      </li>
+    {% endif %}
+
+  </ul>
+</nav>
 </tbody>
 {% endblock %}
 

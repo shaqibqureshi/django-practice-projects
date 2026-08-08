@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 from django.http import HttpResponse
 from .models import Todo
 from .forms import TodoForm
+from django.core.paginator import Paginator
 
 # Create your views here.
 def home(request):
@@ -14,7 +15,7 @@ def homepage(request):
     return render(request,"homePage.html", {})
 
 def link(request):
-    todos = Todo.objects.all()
+   
 
     if request.method == "POST":
         form = TodoForm(request.POST)
@@ -25,6 +26,20 @@ def link(request):
 
     else:
         form = TodoForm()
+
+
+    todos = Todo.objects.all()
+
+    paginator = Paginator(todos, 3)
+
+
+    page_number = request.GET.get("page")
+
+
+    todos = paginator.get_page(page_number)
+
+
+
 
     return render(request,"link.html", {
 
