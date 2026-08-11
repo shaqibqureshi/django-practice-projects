@@ -23,6 +23,8 @@ urlpatterns = [
     path('', include('home.urls')),
     path('link/', include('home.urls')),
     path('shaqib/', include('home.urls')),
+    path('registration/', include('auth.urls')),
+        
     
 ]
 
