@@ -10,15 +10,17 @@ def registration(request):
     
 
     if request.method =="POST":
-        user_registration =UserCreationForm(request,POST)
+        user_registration =UserCreationForm(request.POST)
         if user_registration.is_valid():
             user_registration.save()
-            redirect("link")
+            return redirect("link")
 
     else:
+    
         user_registration =UserCreationForm()
 
-        return render(request,"register.html",{
+
+    return render(request,"register.html",{
         'user_registration' : user_registration
     })
 
