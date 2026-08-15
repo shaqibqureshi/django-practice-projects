@@ -3,6 +3,7 @@ from django.http import HttpResponse
 from .models import Todo
 from .forms import TodoForm
 from django.core.paginator import Paginator
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def home(request):
@@ -14,6 +15,8 @@ def homepage(request):
 
     return render(request,"homePage.html", {})
 
+
+@login_required
 def link(request):
    
 

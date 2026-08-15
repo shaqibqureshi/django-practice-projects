@@ -37,10 +37,24 @@
             <li><a class="dropdown-item" href="#">Something else here</a></li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-        </li>
-      </ul>
+        {% if user.is_authenticated %}
+            <!-- Show user profile name and Logout button if logged in -->
+            <span class="user-greeting">Hello, {{ user.username }}!</span>
+            
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+        {% else %}
+
+        <ul>
+            <!-- Show Login and Register buttons if logged out -->
+            <li><a href="{% url 'login' %}">Log In</a></li>
+            
+           <li> <a href="{% url 'registration' %}">Sign Up</a></li>
+           </ul>
+        {% endif %}
+      
       <form class="d-flex" role="search">
         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
